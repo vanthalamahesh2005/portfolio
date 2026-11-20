@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mahesh Babu Vanthala - Full Stack Web Developer Portfolio" />
+  <meta name="keywords" content="Mahesh Babu Vanthala, Web Developer, React Developer, Portfolio" />
+  <meta name="author" content="Mahesh Babu Vanthala" />
+  <title>Mahesh Babu Vanthala | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div class="loader-screen" id="loader">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <h2 class="loader-name">MBV</h2>
+    </div>
+  </div>
+
+  <!-- ===== BACKGROUND ORBS ===== -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="#home" class="logo">
+        <span class="logo-bracket">&lt;</span>MBV<span class="logo-bracket"> /&gt;</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero section" id="home">
+    <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+      <source src="732-138678113_medium.mp4" type="video/mp4" />
+    </video>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-greeting">
+          <span class="wave">👋</span> Hello, I'm
+        </div>
+        <h1 class="hero-name">
+          <span class="hero-name-primary" id="name-typewriter" aria-label="mahesh babu vanthala"></span><br />
+          <span class="hero-name-highlight">vanthala</span>
+        </h1>
+        <div class="hero-role">
+          <span class="role-prefix">I'm a </span>
+          <span class="role-text" id="typewriter"></span>
+          <span class="cursor">|</span>
+        </div>
+        <p class="hero-description">
+          Passionate about building beautiful, responsive, and user-friendly 
+          web applications. I turn ideas into elegant digital experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View My Work
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            Get In Touch
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number" data-count="10">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-count="2">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-count="5">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Tech Stack</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-avatar-wrapper">
+          <div class="avatar-ring"></div>
+          <div class="avatar-placeholder" role="img" aria-label="Mahesh Babu Vanthala profile photo">
+            <span class="avatar-initials">MB</span>
+          </div>
+          <div class="floating-badge badge-1">⚛️ React</div>
+          <div class="floating-badge badge-2">🟨 JavaScript</div>
+          <div class="floating-badge badge-3">🎨 CSS3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="mouse">
+        <div class="mouse-wheel"></div>
+      </div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about section fade-in" id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Get to know me better</p>
+
+      <div class="about-grid">
+        <div class="about-image-wrapper">
+          <div class="about-image-card">
+            <div class="about-avatar">
+              <span>MB</span>
+            </div>
+          </div>
+          <div class="about-experience-badge">
+            <span class="exp-number">2+</span>
+            <span class="exp-text">Years of<br/>Experience</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <h3 class="about-heading">
+            A Passionate Developer Based in India 🇮🇳
+          </h3>
+          <p class="about-text">
+            Hi! I'm <strong>Mahesh Babu Vanthala</strong>, a passionate and dedicated 
+            web developer with a strong foundation in modern web technologies. I love 
+            creating elegant solutions to complex problems and building applications 
+            that make a positive impact.
+          </p>
+          <p class="about-text">
+            My journey in web development started with curiosity about how websites work, 
+            and it has evolved into a deep passion for crafting beautiful, performant, 
+            and accessible web experiences. I'm constantly learning and staying up-to-date 
+            with the latest technologies and best practices.
+          </p>
+
+          <div class="about-info-grid">
+            <div class="info-item">
+              <span class="info-icon">📍</span>
+              <div>
+                <span class="info-label">Location</span>
+                <span class="info-value">India</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">🎓</span>
+              <div>
+                <span class="info-label">Education</span>
+                <span class="info-value">B.Tech / Computer Science</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">💼</span>
+              <div>
+                <span class="info-label">Interests</span>
+                <span class="info-value">Web Dev, Open Source</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">🌐</span>
+              <div>
+                <span class="info-label">Languages</span>
+                <span class="info-value">English, Telugu, Hindi</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary about-cta">
+            Let's Connect <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="skills section fade-in" id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills & Technologies</h2>
+      <p class="section-subtitle">Technologies I work with</p>
+
+      <div class="skills-grid" id="skillsGrid">
+        <!-- Filled by JavaScript -->
+      </div>
+
+      <div class="tools-section">
+        <h3 class="tools-title">🛠️ Tools & Platforms</h3>
+        <div class="tools-grid" id="toolsGrid">
+          <!-- Filled by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section class="projects section fade-in" id="projects">
+    <div class="container">
+      <h2 class="section-title">My Projects</h2>
+      <p class="section-subtitle">Some things I've built</p>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="frontend">Frontend</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Filled by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE SECTION ===== -->
+  <section class="experience section fade-in" id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience & Education</h2>
+      <p class="section-subtitle">My professional journey</p>
+
+      <div class="timeline" id="timeline">
+        <!-- Filled by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact section fade-in" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Let's work together</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 class="contact-heading">Let's Talk!</h3>
+          <p class="contact-text">
+            I'm always open to discussing new projects, creative ideas, 
+            or opportunities to be part of your vision. Feel free to reach out!
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <span class="contact-icon">📧</span>
+              <div>
+                <span class="contact-label">Email</span>
+                <span class="contact-value">maheshbabuvanthala@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-icon">📱</span>
+              <div>
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">+91 XXXXX XXXXX</span>
+              </div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-icon">📍</span>
+              <div>
+                <span class="contact-label">Location</span>
+                <span class="contact-value">India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://github.com/maheshbabuvanthala" class="social-link" target="_blank" rel="noreferrer" title="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/maheshbabuvanthala" class="social-link" target="_blank" rel="noreferrer" title="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://twitter.com/maheshbabuvanthala" class="social-link" target="_blank" rel="noreferrer" title="Twitter / X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" name="name" class="form-input" placeholder="Mahesh Babu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your Email</label>
+              <input type="email" name="email" class="form-input" placeholder="mahesh@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" name="subject" class="form-input" placeholder="Project Discussion" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea name="message" class="form-input form-textarea" placeholder="Tell me about your project..." rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit" id="submitBtn">
+            Send Message →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="footer-logo">
+            <span class="logo-bracket">&lt;</span>MBV<span class="logo-bracket"> /&gt;</span>
+          </a>
+          <p class="footer-tagline">Building digital experiences with passion and precision.</p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-heading">Quick Links</h4>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-heading">Connect</h4>
+          <a href="https://github.com/maheshbabuvanthala" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/maheshbabuvanthala" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://twitter.com/maheshbabuvanthala" target="_blank" rel="noreferrer">Twitter</a>
+          <a href="mailto:maheshbabuvanthala@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Mahesh Babu Vanthala. All rights reserved.</p>
+        <p class="footer-made">Made with <span class="heart">❤️</span> using HTML, CSS & JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP BUTTON ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
