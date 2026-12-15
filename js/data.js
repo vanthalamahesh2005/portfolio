@@ -117,10 +117,9 @@ const experienceData = [
 ];
 
 const typewriterRoles = [
-  'Full Stack Developer',
-  'React Developer',
-  'UI/UX Enthusiast',
-  'Problem Solver',
+  'Frontend Developer',
   'Web Developer',
+  'Software Engineer',
+  'Creative Developer',
 ];
 

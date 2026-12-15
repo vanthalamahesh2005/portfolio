@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===== Initialize All Sections =====
   initNavbar();
   initTypewriter();
-  initNameTypewriter();
+  initAnimatedGlobe('heroCanvas', 'hero');
+  initAnimatedGlobe('aboutCanvas', 'about');
   initCountUp();
   renderSkills();
   renderProjects('all');
@@ -23,28 +24,150 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
 });
 
-// ===== NAME TYPEWRITER =====
-function initNameTypewriter() {
-  const element = document.getElementById('name-typewriter');
-  const name = 'mahesh babu';
-  let charIndex = 0;
-  let deleting = false;
+// ===== ANIMATED NETWORK GLOBE + AMBIENT PARTICLES =====
+function initAnimatedGlobe(canvasId, sectionType) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
 
-  function typeName() {
-    element.textContent = name.substring(0, charIndex);
+  const context = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const particles = Array.from({ length: 90 }, (_, index) => ({
+    x: (index * 0.61803398875) % 1,
+    y: (index * 0.75487766625) % 1,
+    radius: 0.5 + ((index * 7) % 10) / 10,
+    phase: index * 1.71,
+    speed: 0.3 + ((index * 13) % 10) / 18,
+  }));
+  let width = 0;
+  let height = 0;
+  let frame = 0;
 
-    if (!deleting && charIndex === name.length) {
-      deleting = true;
-      setTimeout(typeName, 1400);
-      return;
-    }
-    if (deleting && charIndex === 0) deleting = false;
-
-    charIndex += deleting ? -1 : 1;
-    setTimeout(typeName, deleting ? 85 : 130);
+  function animate(time) {
+    draw(time);
+    frame = requestAnimationFrame(animate);
   }
 
-  typeName();
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
+    width = bounds.width;
+    height = bounds.height;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    draw(performance.now());
+  }
+
+  function draw(time) {
+    context.clearRect(0, 0, width, height);
+    const compact = width < 768;
+    const centerX = width * (compact ? 0.28 : 0.24);
+    const centerY = height * (compact
+      ? (sectionType === 'about' ? 0.24 : 0.74)
+      : 0.5);
+    const radius = Math.min(
+      width * (compact ? (sectionType === 'about' ? 0.34 : 0.38) : 0.255),
+      height * (compact ? (sectionType === 'about' ? 0.2 : 0.19) : 0.38),
+      compact ? 180 : 270,
+    );
+    const rotation = reducedMotion ? 0.35 : time * 0.00013;
+
+    // Globe atmosphere and fine circular horizon.
+    const glow = context.createRadialGradient(centerX, centerY, radius * 0.2, centerX, centerY, radius * 1.3);
+    glow.addColorStop(0, 'rgba(211, 166, 76, 0.07)');
+    glow.addColorStop(0.6, 'rgba(157, 124, 61, 0.035)');
+    glow.addColorStop(1, 'rgba(157, 124, 61, 0)');
+    context.fillStyle = glow;
+    context.beginPath();
+    context.arc(centerX, centerY, radius * 1.3, 0, Math.PI * 2);
+    context.fill();
+
+    context.strokeStyle = 'rgba(219, 181, 98, 0.22)';
+    context.lineWidth = 0.8;
+    context.beginPath();
+    context.arc(centerX, centerY, radius, 0, Math.PI * 2);
+    context.stroke();
+
+    const rows = 11;
+    const columns = 32;
+    const points = [];
+    for (let row = 0; row <= rows; row++) {
+      const latitude = -Math.PI / 2 + (Math.PI * row) / rows;
+      const cosLatitude = Math.cos(latitude);
+      points[row] = [];
+      for (let column = 0; column <= columns; column++) {
+        const longitude = (Math.PI * 2 * column) / columns;
+        const angle = longitude + rotation;
+        const x3 = cosLatitude * Math.sin(angle);
+        const y3 = Math.sin(latitude);
+        const z3 = cosLatitude * Math.cos(angle);
+        points[row][column] = {
+          x: centerX + x3 * radius,
+          y: centerY + y3 * radius,
+          z: z3,
+        };
+      }
+    }
+
+    context.lineWidth = 0.7;
+    for (let row = 0; row <= rows; row++) {
+      for (let column = 0; column <= columns; column++) {
+        const point = points[row][column];
+        if (point.z <= -0.08) continue;
+        const alpha = 0.07 + Math.max(0, point.z) * 0.24;
+
+        if (column < columns) {
+          const next = points[row][column + 1];
+          if (next.z > -0.08) {
+            context.strokeStyle = `rgba(214, 174, 85, ${alpha})`;
+            context.beginPath();
+            context.moveTo(point.x, point.y);
+            context.lineTo(next.x, next.y);
+            context.stroke();
+          }
+        }
+        if (row < rows) {
+          const next = points[row + 1][column];
+          if (next.z > -0.08) {
+            context.strokeStyle = `rgba(179, 151, 91, ${alpha * 0.8})`;
+            context.beginPath();
+            context.moveTo(point.x, point.y);
+            context.lineTo(next.x, next.y);
+            context.stroke();
+          }
+        }
+
+        if (point.z > 0.12 && (row + column) % 3 === 0) {
+          const nodeRadius = 0.7 + point.z * 1.4;
+          context.fillStyle = `rgba(255, 220, 141, ${0.24 + point.z * 0.6})`;
+          context.shadowColor = 'rgba(233, 190, 95, 0.75)';
+          context.shadowBlur = point.z * 7;
+          context.beginPath();
+          context.arc(point.x, point.y, nodeRadius, 0, Math.PI * 2);
+          context.fill();
+          context.shadowBlur = 0;
+        }
+      }
+    }
+
+    // Drifting flecks of warm light across the hero.
+    particles.forEach((particle) => {
+      const drift = reducedMotion ? 0 : (time * 0.000012 * particle.speed) % 1;
+      const x = ((particle.x + drift * 0.32) % 1) * width;
+      const y = (particle.y + Math.sin(time * 0.0005 + particle.phase) * 0.012) * height;
+      const twinkle = 0.2 + (Math.sin(time * 0.001 + particle.phase) + 1) * 0.24;
+      context.fillStyle = `rgba(246, 213, 139, ${twinkle})`;
+      context.beginPath();
+      context.arc(x, y, particle.radius, 0, Math.PI * 2);
+      context.fill();
+    });
+
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+  if (!reducedMotion) frame = requestAnimationFrame(animate);
+  window.addEventListener('pagehide', () => cancelAnimationFrame(frame), { once: true });
 }
 
 // ===== NAVBAR =====
